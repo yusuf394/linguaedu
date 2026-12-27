@@ -1,0 +1,133 @@
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linguaedu | Belajar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a href="index.html" class="logo">Lingua<span>edu</span></a>
+      <button class="nav-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+      <nav class="menu" id="menu">
+        <a href="index.html#tentang">Tentang</a>
+        <a href="belajar.html#belajar">Belajar</a>
+        <div class="has-sub">
+          <a href="index.html#media">Media</a>
+          <div class="sub">
+            <a href="youtube.html">YouTube</a>
+            <a href="podcast.html">Podcast</a>
+          </div>
+        </div>
+        <a href="index.html#aplikasi">Aplikasi</a>
+        <a href="index.html#kontak" class="btn btn-sm">Hubungi kami</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero media-page-hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Belajar </span>
+          <h1>Menghapal dan belajar dengan mudah melalui flash card.</h1>
+          <p class="lead">Flash card siap membantu belajar lebih efektif.</p>
+         
+
+            <a href="index.html" class="btn btn-line">Kembali ke beranda</a>
+          </div>
+        <div class="hero-visual media-hero-visual">
+          <div class="mini-player">
+            <span class="play-badge">▶</span>
+            <div>
+              <small>Video terbaru</small>
+              <strong>Belajar bahasa dengan praktik</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="flashcards" class="content-shell flashcard-section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="mini-label">Sesi belajar</span>
+            <h2>Latihan flashcard</h2>
+          </div>
+          <span id="card-progress-text">Kartu 1 dari 8</span>
+        </div>
+
+        <div class="flashcard-layout">
+          <aside class="study-panel">
+            <div class="study-score">
+              <div>
+                <span>Kartu dipelajari</span>
+                <strong id="studied-count">0</strong>
+              </div>
+              <div class="score-ring" id="score-ring"><span id="score-percent">0%</span></div>
+            </div>
+
+            <div class="study-options">
+              <button class="study-filter active" type="button" data-filter="all">Semua <span>8</span></button>
+              <button class="study-filter" type="button" data-filter="noun">Kata benda <span>3</span></button>
+              <button class="study-filter" type="button" data-filter="verb">Kata kerja <span>3</span></button>
+              <button class="study-filter" type="button" data-filter="phrase">Frasa <span>2</span></button>
+            </div>
+          </aside>
+
+          <div class="flashcard-stage">
+            <div class="progress-track"><span id="card-progress-bar"></span></div>
+            <button class="flashcard" id="flashcard" type="button" aria-label="Balik kartu untuk melihat jawaban">
+              <span class="flashcard-inner">
+                <span class="flashcard-face flashcard-front">
+                  <span class="card-category" id="card-category">Kata benda</span>
+                  <span class="card-word" id="card-word">Learn</span>
+                  <span class="card-hint">Klik kartu untuk melihat arti</span>
+                </span>
+                <span class="flashcard-face flashcard-back">
+                  <span class="card-category">Arti dalam bahasa Indonesia</span>
+                  <span class="card-word" id="card-answer">Belajar</span>
+                  <span class="card-example" id="card-example">I learn something new every day.</span>
+                </span>
+              </span>
+            </button>
+
+            <div class="card-actions">
+              <button class="card-button secondary" id="prev-card" type="button" aria-label="Kartu sebelumnya">← <span>Sebelumnya</span></button>
+              <button class="card-button primary" id="next-card" type="button" aria-label="Kartu berikutnya"><span>Sudah tahu</span> →</button>
+            </div>
+            <p class="keyboard-tip">Gunakan tombol <kbd>←</kbd> <kbd>→</kbd> atau <kbd>Space</kbd></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-shell alt flashcard-library">
+      <div class="container">
+        <div class="section-head">
+          <h2>Koleksi kartu</h2>
+          <span>Pilih kategori</span>
+        </div>
+        <div class="flashcard-grid" id="flashcard-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container foot">
+      <span>© <span id="year"></span> Linguaedu</span>
+      <span class="social">
+        <a href="youtube.html">YouTube</a>
+        <a href="podcast.html">Spotify</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
