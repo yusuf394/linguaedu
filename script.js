@@ -198,3 +198,115 @@ const CONFIG = {
   go(0);
   play();
 })();
+
+/* Flashcard pembelajaran interaktif */
+(() => {
+  const deck = [
+    { word: "Learn", answer: "Belajar", example: "I learn something new every day.", category: "noun", categoryLabel: "Kata benda" },
+    { word: "Understand", answer: "Memahami", example: "Can you understand this sentence?", category: "verb", categoryLabel: "Kata kerja" },
+    { word: "Practice", answer: "Berlatih", example: "Practice makes perfect.", category: "verb", categoryLabel: "Kata kerja" },
+    { word: "Vocabulary", answer: "Kosakata", example: "Build your vocabulary little by little.", category: "noun", categoryLabel: "Kata benda" },
+    { word: "Remember", answer: "Mengingat", example: "Remember to review your notes.", category: "verb", categoryLabel: "Kata kerja" },
+    { word: "Reading", answer: "Membaca", example: "Reading improves your comprehension.", category: "noun", categoryLabel: "Kata benda" },
+    { word: "Nice to meet you", answer: "Senang bertemu denganmu", example: "Nice to meet you, my name is Sara.", category: "phrase", categoryLabel: "Frasa" },
+    { word: "Take your time", answer: "Silakan pelan-pelan", example: "Don't rush—take your time.", category: "phrase", categoryLabel: "Frasa" }
+  ];
+
+  const card = document.querySelector("#flashcard");
+  if (!card) return;
+
+  const categoryLabel = document.querySelector("#card-category");
+  const word = document.querySelector("#card-word");
+  const answer = document.querySelector("#card-answer");
+  const example = document.querySelector("#card-example");
+  const progressText = document.querySelector("#card-progress-text");
+  const progressBar = document.querySelector("#card-progress-bar");
+  const studiedCount = document.querySelector("#studied-count");
+  const scorePercent = document.querySelector("#score-percent");
+  const scoreRing = document.querySelector("#score-ring");
+  const grid = document.querySelector("#flashcard-grid");
+
+  let filtered = [...deck];
+  let current = 0;
+  const learned = new Set();
+
+  const updateProgress = () => {
+    const percent = Math.round((learned.size / deck.length) * 100);
+    studiedCount.textContent = learned.size;
+    scorePercent.textContent = `${percent}%`;
+    scoreRing.style.background = `conic-gradient(var(--accent) ${percent}%, #e5edf7 ${percent}%)`;
+  };
+
+  const renderCard = () => {
+    const item = filtered[current];
+    card.classList.remove("flipped");
+    categoryLabel.textContent = item.categoryLabel;
+    word.textContent = item.word;
+    answer.textContent = item.answer;
+    example.textContent = item.example;
+    progressText.textContent = `Kartu ${current + 1} dari ${filtered.length}`;
+    progressBar.style.width = `${((current + 1) / filtered.length) * 100}%`;
+  };
+
+  const renderGrid = () => {
+    grid.innerHTML = filtered.map((item, index) => {
+      const originalIndex = deck.indexOf(item);
+      return `<button class="flashcard-mini ${learned.has(originalIndex) ? "learned" : ""}" type="button" data-index="${index}">
+        <small>${item.categoryLabel}</small>
+        <strong>${item.word}</strong>
+        <span>${item.answer}</span>
+      </button>`;
+    }).join("");
+  };
+
+  card.addEventListener("click", () => card.classList.toggle("flipped"));
+
+  document.querySelector("#next-card").addEventListener("click", () => {
+    const originalIndex = deck.indexOf(filtered[current]);
+    learned.add(originalIndex);
+    current = (current + 1) % filtered.length;
+    updateProgress();
+    renderCard();
+    renderGrid();
+  });
+
+  document.querySelector("#prev-card").addEventListener("click", () => {
+    current = (current - 1 + filtered.length) % filtered.length;
+    renderCard();
+  });
+
+  document.querySelectorAll(".study-filter").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".study-filter").forEach(b => b.classList.remove("active"));
+      button.classList.add("active");
+      const filter = button.dataset.filter;
+      filtered = filter === "all" ? [...deck] : deck.filter(item => item.category === filter);
+      current = 0;
+      renderCard();
+      renderGrid();
+      document.querySelector("#flashcards").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  grid.addEventListener("click", event => {
+    const mini = event.target.closest(".flashcard-mini");
+    if (!mini) return;
+    current = Number(mini.dataset.index);
+    renderCard();
+    document.querySelector("#flashcards").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  document.addEventListener("keydown", event => {
+    if (!document.querySelector("#flashcards")) return;
+    if (event.code === "ArrowRight") document.querySelector("#next-card").click();
+    if (event.code === "ArrowLeft") document.querySelector("#prev-card").click();
+    if (event.code === "Space" && event.target === document.body) {
+      event.preventDefault();
+      card.click();
+    }
+  });
+
+  renderCard();
+  renderGrid();
+  updateProgress();
+})();
